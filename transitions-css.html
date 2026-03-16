@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Transitions CSS – Exemples</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;600;800&display=swap');
+
+    :root {
+      --bg: #0f0f14;
+      --card: #1a1a24;
+      --border: #2e2e42;
+      --accent: #f97316;
+      --teal: #2dd4bf;
+      --white: #f0f0f5;
+      --muted: #6b6b8a;
+      --code-bg: #0d0d18;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'Sora', sans-serif;
+      padding: 2rem;
+      min-height: 100vh;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.25rem;
+    }
+    h1 span { color: var(--accent); }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 2.5rem;
+    }
+
+    /* ── Grid de sections ── */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+    }
+
+    .card-title {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+
+    .card-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 1.2rem;
+      line-height: 1.5;
+    }
+
+    /* ── Zone de démo ── */
+    .demo {
+      background: var(--code-bg);
+      border-radius: 10px;
+      padding: 1.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+
+    .label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 0.3rem;
+    }
+
+    .box-wrap { text-align: center; }
+
+    /* ── Boîte de base ── */
+    .box {
+      width: 80px;
+      height: 80px;
+      border-radius: 8px;
+      background: var(--teal);
+      cursor: pointer;
+    }
+
+    /* ══════════════════════════════════
+       1. transition-property
+    ══════════════════════════════════ */
+
+    /* Seulement la couleur */
+    .prop-color {
+      transition-property: background;
+      transition-duration: 0.8s;
+    }
+    .prop-color:hover { background: var(--accent); }
+
+    /* Seulement la largeur */
+    .prop-width {
+      transition-property: width;
+      transition-duration: 0.8s;
+    }
+    .prop-width:hover { width: 140px; }
+
+    /* Toutes les propriétés */
+    .prop-all {
+      transition-property: all;
+      transition-duration: 0.8s;
+    }
+    .prop-all:hover {
+      background: var(--accent);
+      width: 140px;
+      border-radius: 50%;
+    }
+
+    /* ══════════════════════════════════
+       2. transition-duration
+    ══════════════════════════════════ */
+
+    .dur-02 { transition: background 0.2s; }
+    .dur-08 { transition: background 0.8s; }
+    .dur-2  { transition: background 2s;   }
+    .dur-02:hover, .dur-08:hover, .dur-2:hover { background: var(--accent); }
+
+    /* ══════════════════════════════════
+       3. transition-timing-function
+    ══════════════════════════════════ */
+
+    .timing-box {
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      background: var(--teal);
+      transition: margin-left 1.2s;
+    }
+    .timing-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.6rem;
+    }
+    .timing-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--muted);
+      width: 120px;
+      flex-shrink: 0;
+    }
+    .timing-track {
+      flex: 1;
+      background: var(--border);
+      border-radius: 4px;
+      height: 30px;
+      position: relative;
+      overflow: hidden;
+    }
+    .timing-track:hover .timing-box { margin-left: calc(100% - 30px); }
+
+    .ease      { transition-timing-function: ease; }
+    .linear    { transition-timing-function: linear; }
+    .ease-in   { transition-timing-function: ease-in; }
+    .ease-out  { transition-timing-function: ease-out; }
+    .ease-in-out{ transition-timing-function: ease-in-out; }
+
+    /* ══════════════════════════════════
+       4. transition-delay
+    ══════════════════════════════════ */
+
+    .delay-0  { transition: background 0.5s 0s;    }
+    .delay-05 { transition: background 0.5s 0.5s;  }
+    .delay-1  { transition: background 0.5s 1s;    }
+    .delay-2  { transition: background 0.5s 2s;    }
+    .delay-0:hover, .delay-05:hover,
+    .delay-1:hover, .delay-2:hover { background: var(--accent); }
+
+    /* ══════════════════════════════════
+       5. EXEMPLE COMPLET
+    ══════════════════════════════════ */
+    .full-card { grid-column: 1 / -1; }
+
+    .btn-demo {
+      display: inline-block;
+      padding: 0.9rem 2.2rem;
+      background: var(--teal);
+      color: #0f0f14;
+      font-family: 'Space Mono', monospace;
+      font-weight: 700;
+      font-size: 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      border: none;
+
+      /* ✅ shorthand : property duration timing delay */
+      transition: background 0.4s ease, 
+                  transform  0.4s ease, 
+                  box-shadow 0.4s ease;
+    }
+    .btn-demo:hover {
+      background: var(--accent);
+      transform: translateY(-4px) scale(1.04);
+      box-shadow: 0 12px 28px rgba(249,115,22,0.35);
+    }
+
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.2rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.78rem;
+      line-height: 1.7;
+      color: #c9d1d9;
+      overflow-x: auto;
+    }
+    .kw  { color: #79c0ff; }
+    .val { color: #a5d6ff; }
+    .com { color: var(--muted); font-style: italic; }
+    .prop{ color: #d2a8ff; }
+  </style>
+</head>
+<body>
+
+  <h1>Transitions <span>CSS</span></h1>
+  <p class="subtitle">Passez la souris sur les éléments pour voir les effets en action</p>
+
+  <div class="grid">
+
+    <!-- ── 1. transition-property ── -->
+    <div class="card">
+      <div class="card-title">1 · transition-property</div>
+      <div class="card-desc">Quelle(s) propriété(s) CSS doit-on animer ?</div>
+      <div class="demo">
+        <div class="box-wrap">
+          <div class="box prop-color"></div>
+          <div class="label">background</div>
+        </div>
+        <div class="box-wrap">
+          <div class="box prop-width"></div>
+          <div class="label">width</div>
+        </div>
+        <div class="box-wrap">
+          <div class="box prop-all"></div>
+          <div class="label">all</div>
+        </div>
+      </div>
+      <pre><span class="com">/* Seulement la couleur */</span>
+<span class="prop">transition-property</span>: <span class="val">background</span>;
+
+<span class="com">/* Plusieurs propriétés */</span>
+<span class="prop">transition-property</span>: <span class="val">background, width</span>;
+
+<span class="com">/* Tout à la fois */</span>
+<span class="prop">transition-property</span>: <span class="val">all</span>;</pre>
+    </div>
+
+    <!-- ── 2. transition-duration ── -->
+    <div class="card">
+      <div class="card-title">2 · transition-duration</div>
+      <div class="card-desc">Combien de temps dure l'animation ?</div>
+      <div class="demo">
+        <div class="box-wrap">
+          <div class="box dur-02"></div>
+          <div class="label">0.2s (rapide)</div>
+        </div>
+        <div class="box-wrap">
+          <div class="box dur-08"></div>
+          <div class="label">0.8s</div>
+        </div>
+        <div class="box-wrap">
+          <div class="box dur-2"></div>
+          <div class="label">2s (lent)</div>
+        </div>
+      </div>
+      <pre><span class="prop">transition-duration</span>: <span class="val">0.2s</span>; <span class="com">/* rapide */</span>
+<span class="prop">transition-duration</span>: <span class="val">0.8s</span>; <span class="com">/* normal */</span>
+<span class="prop">transition-duration</span>: <span class="val">2s</span>;   <span class="com">/* lent   */</span></pre>
+    </div>
+
+    <!-- ── 3. transition-timing-function ── -->
+    <div class="card">
+      <div class="card-title">3 · transition-timing-function</div>
+      <div class="card-desc">Le rythme de l'animation. Survolez chaque piste !</div>
+      <div class="demo" style="flex-direction: column; align-items: stretch; width:100%;">
+        <div class="timing-row">
+          <span class="timing-label">ease</span>
+          <div class="timing-track"><div class="timing-box ease"></div></div>
+        </div>
+        <div class="timing-row">
+          <span class="timing-label">linear</span>
+          <div class="timing-track"><div class="timing-box linear"></div></div>
+        </div>
+        <div class="timing-row">
+          <span class="timing-label">ease-in</span>
+          <div class="timing-track"><div class="timing-box ease-in"></div></div>
+        </div>
+        <div class="timing-row">
+          <span class="timing-label">ease-out</span>
+          <div class="timing-track"><div class="timing-box ease-out"></div></div>
+        </div>
+        <div class="timing-row">
+          <span class="timing-label">ease-in-out</span>
+          <div class="timing-track"><div class="timing-box ease-in-out"></div></div>
+        </div>
+      </div>
+      <pre><span class="prop">transition-timing-function</span>: <span class="val">ease</span>;        <span class="com">/* défaut */</span>
+<span class="prop">transition-timing-function</span>: <span class="val">linear</span>;      <span class="com">/* vitesse constante */</span>
+<span class="prop">transition-timing-function</span>: <span class="val">ease-in</span>;     <span class="com">/* démarre lentement */</span>
+<span class="prop">transition-timing-function</span>: <span class="val">ease-out</span>;    <span class="com">/* finit lentement */</span>
+<span class="prop">transition-timing-function</span>: <span class="val">ease-in-out</span>; <span class="com">/* lent au début et à la fin */</span></pre>
+    </div>
+
+    <!-- ── 4. transition-delay ── -->
+    <div class="card">
+      <div class="card-title">4 · transition-delay</div>
+      <div class="card-desc">Temps d'attente avant le début de l'animation.</div>
+      <div class="demo">
+        <div class="box-wrap">
+          <div class="box delay-0"></div>
+          <div class="label">0s</div>
+        </div>
+        <div class="box-wrap">
+          <div class="box delay-05"></div>
+          <div class="label">0.5s</div>
+        </div>
+        <div class="box-wrap">
+          <div class="box delay-1"></div>
+          <div class="label">1s</div>
+        </div>
+        <div class="box-wrap">
+          <div class="box delay-2"></div>
+          <div class="label">2s</div>
+        </div>
+      </div>
+      <pre><span class="prop">transition-delay</span>: <span class="val">0s</span>;    <span class="com">/* immédiat */</span>
+<span class="prop">transition-delay</span>: <span class="val">0.5s</span>;  <span class="com">/* attend 0.5s */</span>
+<span class="prop">transition-delay</span>: <span class="val">2s</span>;    <span class="com">/* attend 2s   */</span></pre>
+    </div>
+
+    <!-- ── 5. Exemple complet (shorthand) ── -->
+    <div class="card full-card">
+      <div class="card-title">5 · Shorthand — tout en une ligne</div>
+      <div class="card-desc">On peut tout écrire avec la propriété <code style="color:var(--accent)">transition</code> : property · duration · timing · delay</div>
+      <div class="demo" style="flex-direction: column; gap: 1.5rem;">
+        <button class="btn-demo">Survole-moi !</button>
+      </div>
+      <pre><span class="com">/* transition: property  duration  timing-function  delay */</span>
+<span class="prop">transition</span>: <span class="val">background 0.4s ease 0s</span>,
+            <span class="val">transform  0.4s ease 0s</span>,
+            <span class="val">box-shadow 0.4s ease 0s</span>;
+
+<span class="com">/* Équivalent condensé */</span>
+<span class="prop">transition</span>: <span class="val">all 0.4s ease</span>;</pre>
+    </div>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,156 @@
+:root {
+	--bg: #0f0f14;
+	--card: #1a1a24;
+	--border: #2e2e42;
+	--accent: #f97316;
+	--teal: #2dd4bf;
+	--white: #f0f0f5;
+	--muted: #6b6b8a;
+	--code-bg: #0d0d18;
+}
+
+* {
+	margin: 0;
+	padding: 0;
+}
+
+body {
+	background-color: var(--bg);
+}
+
+main {
+	display: flex;
+	gap: 30px;
+}
+
+.card {
+	width: 400px;
+	background: var(--card);
+	border: 1px solid var(--border);
+	border-radius: 16px;
+	padding: 1.5rem;
+}
+
+.card-title {
+	font-family: "Space Mono", monospace;
+	font-size: 0.8rem;
+	color: var(--accent);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	margin-bottom: 0.4rem;
+}
+
+/* ── Zone de démo ── */
+.demo {
+	display: flex;
+	justify-content: space-around;
+	align-items: center;
+	gap: 1rem;
+	padding: 1.2rem;
+	margin-bottom: 1rem;
+	background: var(--code-bg);
+	border-radius: 10px;
+	text-align: center;
+}
+
+/* ── Boîte de base ── */
+.box {
+	width: 80px;
+	height: 80px;
+	border-radius: 8px;
+	background: var(--teal);
+	cursor: pointer;
+}
+
+.label {
+	font-family: "Space Mono", monospace;
+	font-size: 0.68rem;
+	color: var(--muted);
+	margin-top: 0.3rem;
+}
+
+/* Transition sur la couleur */
+.prop-color {
+	transition-property: background;
+	transition-duration: 0.8s;
+}
+.prop-color:hover {
+	background: var(--accent);
+}
+
+/* Transition sur la largeur */
+.prop-width {
+	transition-property: width;
+	transition-duration: 0.8s;
+}
+.prop-width:hover {
+	width: 140px;
+}
+
+/* Transition sur toutes les propriétés */
+.prop-all {
+	transition-property: all;
+	transition-duration: 0.8s;
+}
+.prop-all:hover {
+	background: var(--accent);
+	width: 140px;
+	border-radius: 50%;
+}
+
+/* ══════════════════════════════════
+       3. transition-timing-function
+    ══════════════════════════════════ */
+
+.demo-timing {
+	flex-direction: column;
+	align-items: stretch;
+}
+
+.timing-box {
+	width: 30px;
+	height: 30px;
+	border-radius: 6px;
+	background: var(--teal);
+	transition: margin-left 1.2s;
+}
+.timing-row {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	margin-bottom: 0.6rem;
+}
+.timing-label {
+	font-family: "Space Mono", monospace;
+	font-size: 0.7rem;
+	color: var(--muted);
+	width: 120px;
+	flex-shrink: 0;
+}
+.timing-track {
+	flex: 1;
+	background: var(--border);
+	border-radius: 4px;
+	height: 30px;
+	position: relative;
+	overflow: hidden;
+}
+.timing-track:hover .timing-box {
+	margin-left: calc(100% - 30px);
+}
+
+.ease {
+	transition-timing-function: ease;
+}
+.linear {
+	transition-timing-function: linear;
+}
+.ease-in {
+	transition-timing-function: ease-in;
+}
+.ease-out {
+	transition-timing-function: ease-out;
+}
+.ease-in-out {
+	transition-timing-function: ease-in-out;
+}

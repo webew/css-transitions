@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Animations CSS – Exemples</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;600;800&display=swap');
+
+    :root {
+      --bg: #0f0f14;
+      --card: #1a1a24;
+      --border: #2e2e42;
+      --accent: #f97316;
+      --teal: #2dd4bf;
+      --white: #f0f0f5;
+      --muted: #6b6b8a;
+      --code-bg: #0d0d18;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'Sora', sans-serif;
+      padding: 2rem;
+    }
+
+    h1 { font-size: 2rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 0.25rem; }
+    h1 span { color: var(--teal); }
+    .subtitle { color: var(--muted); font-size: 0.9rem; margin-bottom: 2.5rem; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+    }
+
+    .card-title {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--teal);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+
+    .card-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 1.2rem;
+      line-height: 1.5;
+    }
+
+    .demo {
+      background: var(--code-bg);
+      border-radius: 10px;
+      padding: 1.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      min-height: 110px;
+    }
+
+    .box-wrap { text-align: center; }
+
+    .label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--muted);
+      margin-top: 0.4rem;
+    }
+
+    .box {
+      width: 70px;
+      height: 70px;
+      border-radius: 10px;
+      background: var(--teal);
+    }
+
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.2rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      line-height: 1.75;
+      color: #c9d1d9;
+      overflow-x: auto;
+    }
+
+    .kw   { color: #79c0ff; }
+    .val  { color: #a5d6ff; }
+    .com  { color: var(--muted); font-style: italic; }
+    .prop { color: #d2a8ff; }
+    .at   { color: #f97316; }
+
+    .full-card { grid-column: 1 / -1; }
+
+    /* ══════════════════════════════════════════
+       KEYFRAMES DÉFINIS
+    ══════════════════════════════════════════ */
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    @keyframes slideRight {
+      from { transform: translateX(-40px); opacity: 0; }
+      to   { transform: translateX(0);     opacity: 1; }
+    }
+
+    @keyframes pulse {
+      0%   { transform: scale(1); }
+      50%  { transform: scale(1.3); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes colorCycle {
+      0%   { background: var(--teal); }
+      50%  { background: var(--accent); }
+      100% { background: var(--teal); }
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-30px); }
+    }
+
+    /* ══════════════════════════════════════════
+       1. animation-name + @keyframes
+    ══════════════════════════════════════════ */
+
+    .name-fade {
+      animation-name: fadeIn;
+      animation-duration: 2s;
+      animation-iteration-count: infinite;
+      animation-direction: alternate;
+    }
+
+    .name-slide {
+      animation-name: slideRight;
+      animation-duration: 1.5s;
+      animation-iteration-count: infinite;
+      animation-direction: alternate;
+    }
+
+    .name-spin {
+      animation-name: spin;
+      animation-duration: 2s;
+      animation-iteration-count: infinite;
+      animation-timing-function: linear;
+    }
+
+    /* ══════════════════════════════════════════
+       2. animation-duration
+    ══════════════════════════════════════════ */
+
+    .dur-fast { animation: pulse 0.4s ease infinite; }
+    .dur-mid  { animation: pulse 1.2s ease infinite; }
+    .dur-slow { animation: pulse 3s   ease infinite; }
+
+    /* ══════════════════════════════════════════
+       3. animation-timing-function
+    ══════════════════════════════════════════ */
+
+    .timing-row {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.6rem;
+    }
+    .timing-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--muted);
+      width: 110px;
+      flex-shrink: 0;
+    }
+    .timing-track {
+      flex: 1;
+      background: var(--border);
+      border-radius: 4px;
+      height: 28px;
+      overflow: hidden;
+      position: relative;
+    }
+    .timing-ball {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: var(--teal);
+      position: absolute;
+      left: 0;
+      animation-name: slideAcross;
+      animation-duration: 2s;
+      animation-iteration-count: infinite;
+      animation-direction: alternate;
+    }
+
+    @keyframes slideAcross {
+      from { left: 0; }
+      to   { left: calc(100% - 28px); }
+    }
+
+    .tf-ease        { animation-timing-function: ease; }
+    .tf-linear      { animation-timing-function: linear; }
+    .tf-ease-in     { animation-timing-function: ease-in; }
+    .tf-ease-out    { animation-timing-function: ease-out; }
+    .tf-ease-in-out { animation-timing-function: ease-in-out; }
+
+    /* ══════════════════════════════════════════
+       4. animation-delay
+    ══════════════════════════════════════════ */
+
+    .delay-0  { animation: colorCycle 1s linear infinite; animation-delay: 0s;   }
+    .delay-05 { animation: colorCycle 1s linear infinite; animation-delay: 0.5s; }
+    .delay-1  { animation: colorCycle 1s linear infinite; animation-delay: 1s;   }
+    .delay-2  { animation: colorCycle 1s linear infinite; animation-delay: 2s;   }
+
+    /* ══════════════════════════════════════════
+       5. animation-iteration-count
+    ══════════════════════════════════════════ */
+
+    .iter-1    { animation: bounce 0.8s ease; }
+    .iter-3    { animation: bounce 0.8s ease 3; }
+    .iter-inf  { animation: bounce 0.8s ease infinite; }
+
+    /* ══════════════════════════════════════════
+       6. animation-direction
+    ══════════════════════════════════════════ */
+
+    @keyframes moveRight {
+      from { transform: translateX(0); background: var(--teal); }
+      to   { transform: translateX(50px) scaleX(1.3); background: var(--accent); }
+    }
+
+    .dir-normal    { animation: moveRight 1s ease infinite;           animation-direction: normal; }
+    .dir-reverse   { animation: moveRight 1s ease infinite;           animation-direction: reverse; }
+    .dir-alternate { animation: moveRight 1s ease infinite;           animation-direction: alternate; }
+    .dir-alt-rev   { animation: moveRight 1s ease infinite;           animation-direction: alternate-reverse; }
+
+    /* ══════════════════════════════════════════
+       7. EXEMPLE COMPLET
+    ══════════════════════════════════════════ */
+
+    @keyframes appear {
+      0%   { opacity: 0; transform: translateY(20px) scale(0.9); }
+      60%  { transform: translateY(-5px) scale(1.03); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .final-box {
+      width: 100px;
+      height: 100px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--teal), var(--accent));
+      animation-name: appear;
+      animation-duration: 1.2s;
+      animation-timing-function: ease-out;
+      animation-delay: 0.2s;
+      animation-iteration-count: infinite;
+      animation-direction: alternate;
+      animation-fill-mode: both;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Animations <span>CSS</span></h1>
+  <p class="subtitle">Des mouvements personnalisés avec @keyframes — les animations se jouent en boucle pour mieux les observer</p>
+
+  <div class="grid">
+
+    <!-- ── 1. @keyframes + animation-name ── -->
+    <div class="card">
+      <div class="card-title">1 · @keyframes &amp; animation-name</div>
+      <div class="card-desc">On définit les étapes dans <code style="color:var(--teal)">@keyframes</code>, puis on les appelle par leur nom.</div>
+      <div class="demo">
+        <div class="box-wrap">
+          <div class="box name-fade"></div>
+          <div class="label">fadeIn</div>
+        </div>
+        <div class="box-wrap">
+          <div class="box name-slide"></div>
+          <div class="label">slideRight</div>
+        </div>
+        <div class="box-wrap">
+          <div class="box" style="border-radius:50%; width:60px; height:60px;" class="name-spin"></div>
+          <div class="label">spin</div>
+        </div>
+      </div>
+      <pre><span class="at">@keyframes</span> <span class="val">fadeIn</span> {
+  <span class="kw">from</span> { <span class="prop">opacity</span>: <span class="val">0</span>; }
+  <span class="kw">to</span>   { <span class="prop">opacity</span>: <span class="val">1</span>; }
+}
+
+<span class="kw">.box</span> {
+  <span class="prop">animation-name</span>: <span class="val">fadeIn</span>;
+}</pre>
+    </div>
+
+    <!-- ── 2. animation-duration ── -->
+    <div class="card">
+      <div class="card-title">2 · animation-duration</div>
+      <div class="card-desc">Durée totale d'un cycle de l'animation.</div>
+      <div class="demo">
+        <div class="box-wrap">
+          <div class="box dur-fast"></div>
+          <div class="label">0.4s (rapide)</div>
+        </div>
+        <div class="box-wrap">
+          <div class="box dur-mid"></div>
+          <div class="label">1.2s</div>
+        </div>
+        <div class="box-wrap">
+          <div class="box dur-slow"></div>
+          <div class="label">3s (lent)</div>
+        </div>
+      </div>
+      <pre><span class="prop">animation-duration</span>: <span class="val">0.4s</span>; <span class="com">/* rapide */</span>
+<span class="prop">animation-duration</span>: <span class="val">1.2s</span>; <span class="com">/* normal */</span>
+<span class="prop">animation-duration</span>: <span class="val">3s</span>;   <span class="com">/* lent   */</span></pre>
+    </div>
+
+    <!-- ── 3. animation-timing-function ── -->
+    <div class="card">
+      <div class="card-title">3 · animation-timing-function</div>
+      <div class="card-desc">Le rythme de l'animation entre chaque étape.</div>
+      <div class="demo" style="flex-direction: column; align-items: stretch; width: 100%;">
+        <div class="timing-row">
+          <span class="timing-label">ease</span>
+          <div class="timing-track"><div class="timing-ball tf-ease"></div></div>
+        </div>
+        <div class="timing-row">
+          <span class="timing-label">linear</span>
+          <div class="timing-track"><div class="timing-ball tf-linear"></div></div>
+        </div>
+        <div class="timing-row">
+          <span class="timing-label">ease-in</span>
+          <div class="timing-track"><div class="timing-ball tf-ease-in"></div></div>
+        </div>
+        <div class="timing-row">
+          <span class="timing-label">ease-out</span>
+          <div class="timing-track"><div class="timing-ball tf-ease-out"></div></div>
+        </div>
+        <div class="timing-row">
+          <span class="timing-label">ease-in-out</span>
+          <div class="timing-track"><div class="timing-ball tf-ease-in-out"></div></div>
+        </div>
+      </div>
+      <pre><span class="prop">animation-timing-function</span>: <span class="val">ease</span>;
+<span class="prop">animation-timing-function</span>: <span class="val">linear</span>;
+<span class="prop">animation-timing-function</span>: <span class="val">ease-in-out</span>;</pre>
+    </div>
+
+    <!-- ── 4. animation-delay ── -->
+    <div class="card">
+      <div class="card-title">4 · animation-delay</div>
+      <div class="card-desc">Temps d'attente avant le premier lancement.</div>
+      <div class="demo">
+        <div class="box-wrap">
+          <div class="box delay-0"></div>
+          <div class="label">0s</div>
+        </div>
+        <div class="box-wrap">
+          <div class="box delay-05"></div>
+          <div class="label">0.5s</div>
+        </div>
+        <div class="box-wrap">
+          <div class="box delay-1"></div>
+          <div class="label">1s</div>
+        </div>
+        <div class="box-wrap">
+          <div class="box delay-2"></div>
+          <div class="label">2s</div>
+        </div>
+      </div>
+      <pre><span class="prop">animation-delay</span>: <span class="val">0s</span>;    <span class="com">/* part tout de suite */</span>
+<span class="prop">animation-delay</span>: <span class="val">0.5s</span>;  <span class="com">/* attend 0.5s */</span>
+<span class="prop">animation-delay</span>: <span class="val">2s</span>;    <span class="com">/* attend 2s   */</span></pre>
+    </div>
+
+    <!-- ── 5. animation-iteration-count ── -->
+    <div class="card">
+      <div class="card-title">5 · animation-iteration-count</div>
+      <div class="card-desc">Combien de fois l'animation se rejoue.</div>
+      <div class="demo">
+        <div class="box-wrap">
+          <div class="box iter-1"></div>
+          <div class="label">1 fois</div>
+        </div>
+        <div class="box-wrap">
+          <div class="box iter-3"></div>
+          <div class="label">3 fois</div>
+        </div>
+        <div class="box-wrap">
+          <div class="box iter-inf"></div>
+          <div class="label">infinite</div>
+        </div>
+      </div>
+      <pre><span class="prop">animation-iteration-count</span>: <span class="val">1</span>;        <span class="com">/* une seule fois */</span>
+<span class="prop">animation-iteration-count</span>: <span class="val">3</span>;        <span class="com">/* trois fois */</span>
+<span class="prop">animation-iteration-count</span>: <span class="val">infinite</span>; <span class="com">/* en boucle */</span></pre>
+    </div>
+
+    <!-- ── 6. animation-direction ── -->
+    <div class="card">
+      <div class="card-title">6 · animation-direction</div>
+      <div class="card-desc">Sens de lecture des keyframes.</div>
+      <div class="demo" style="flex-direction: column; align-items: flex-start; width: 100%; gap: 0.7rem;">
+        <div style="display:flex; align-items:center; gap:0.8rem;">
+          <div class="box" style="width:50px;height:50px;" id="b-norm"></div>
+          <span class="label" style="margin:0">normal — de from → to</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:0.8rem;">
+          <div class="box" style="width:50px;height:50px;" id="b-rev"></div>
+          <span class="label" style="margin:0">reverse — de to → from</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:0.8rem;">
+          <div class="box" style="width:50px;height:50px;" id="b-alt"></div>
+          <span class="label" style="margin:0">alternate — aller-retour</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:0.8rem;">
+          <div class="box" style="width:50px;height:50px;" id="b-altr"></div>
+          <span class="label" style="margin:0">alternate-reverse</span>
+        </div>
+      </div>
+      <pre><span class="prop">animation-direction</span>: <span class="val">normal</span>;           <span class="com">/* → */</span>
+<span class="prop">animation-direction</span>: <span class="val">reverse</span>;          <span class="com">/* ← */</span>
+<span class="prop">animation-direction</span>: <span class="val">alternate</span>;         <span class="com">/* → ← → */</span>
+<span class="prop">animation-direction</span>: <span class="val">alternate-reverse</span>; <span class="com">/* ← → ← */</span></pre>
+    </div>
+
+    <!-- ── 7. Shorthand ── -->
+    <div class="card full-card">
+      <div class="card-title">7 · Shorthand — tout en une ligne</div>
+      <div class="card-desc">
+        La propriété <code style="color:var(--teal)">animation</code> regroupe tout :
+        <strong style="color:var(--white)">name · duration · timing · delay · iteration · direction · fill-mode</strong>
+      </div>
+      <div class="demo">
+        <div class="box-wrap">
+          <div class="final-box"></div>
+          <div class="label">appear — complet</div>
+        </div>
+      </div>
+      <pre><span class="at">@keyframes</span> <span class="val">appear</span> {
+  <span class="kw">0%</span>   { <span class="prop">opacity</span>: <span class="val">0</span>; <span class="prop">transform</span>: <span class="val">translateY(20px) scale(0.9)</span>; }
+  <span class="kw">60%</span>  { <span class="prop">transform</span>: <span class="val">translateY(-5px) scale(1.03)</span>; }
+  <span class="kw">100%</span> { <span class="prop">opacity</span>: <span class="val">1</span>; <span class="prop">transform</span>: <span class="val">translateY(0) scale(1)</span>; }
+}
+
+<span class="com">/* animation: name  duration  timing   delay  iterations  direction  fill-mode */</span>
+<span class="prop">animation</span>: <span class="val">appear   1.2s      ease-out  0.2s   infinite    alternate  both</span>;</pre>
+    </div>
+
+  </div>
+
+  <style>
+    /* On applique les directions ici pour éviter les conflits de classe */
+    #b-norm { animation: moveRight 1s ease infinite; animation-direction: normal; }
+    #b-rev  { animation: moveRight 1s ease infinite; animation-direction: reverse; }
+    #b-alt  { animation: moveRight 1s ease infinite; animation-direction: alternate; }
+    #b-altr { animation: moveRight 1s ease infinite; animation-direction: alternate-reverse; }
+  </style>
+
+</body>
+</html>

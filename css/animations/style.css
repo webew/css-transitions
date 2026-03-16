@@ -1,0 +1,228 @@
+/**** GLOBAL ****/
+
+:root {
+	--bg: #0f0f14;
+	--card: #1a1a24;
+	--border: #2e2e42;
+	--accent: #f97316;
+	--teal: #2dd4bf;
+	--white: #f0f0f5;
+	--muted: #6b6b8a;
+	--code-bg: #0d0d18;
+	--timing-ball-width: 28px;
+}
+
+* {
+	margin: 0;
+	padding: 0;
+}
+
+body {
+	background-color: var(--bg);
+}
+
+main {
+	display: flex;
+	gap: 30px;
+}
+
+.card {
+	width: 400px;
+	background: var(--card);
+	border: 1px solid var(--border);
+	border-radius: 16px;
+	padding: 1.5rem;
+}
+
+.card-title {
+	font-family: "Space Mono", monospace;
+	font-size: 0.8rem;
+	color: var(--accent);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	margin-bottom: 0.4rem;
+}
+
+.demo {
+	background: var(--code-bg);
+	border-radius: 10px;
+	padding: 1.2rem;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1.5rem;
+	align-items: center;
+	justify-content: center;
+	margin-bottom: 1rem;
+	min-height: 110px;
+}
+
+/*** CARD 1 ***/
+
+.box-wrap {
+	text-align: center;
+}
+
+.label {
+	font-family: "Space Mono", monospace;
+	font-size: 0.68rem;
+	color: var(--muted);
+	margin-top: 0.4rem;
+}
+
+.box {
+	width: 70px;
+	height: 70px;
+	border-radius: 10px;
+	background: var(--teal);
+}
+
+/*** CARD 2 ***/
+
+.demo-2 {
+	flex-direction: column;
+	align-items: stretch;
+}
+
+.timing-row {
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+	margin-bottom: 0.6rem;
+}
+.timing-label {
+	font-family: "Space Mono", monospace;
+	font-size: 0.68rem;
+	color: var(--muted);
+	width: 110px;
+	flex-shrink: 0;
+}
+.timing-track {
+	flex: 1;
+	background: var(--border);
+	border-radius: 4px;
+	height: 28px;
+	overflow: hidden;
+	position: relative;
+}
+.timing-ball {
+	width: var(--timing-ball-width);
+	height: var(--timing-ball-width);
+	border-radius: 6px;
+	background: var(--teal);
+	position: absolute;
+	left: 0;
+	animation-name: slideAcross;
+	animation-duration: 2s;
+	animation-iteration-count: infinite;
+	animation-direction: alternate;
+}
+
+/****** ANIMATIONS *******/
+
+/* Vitesses */
+.tf-ease {
+	animation-timing-function: ease;
+}
+.tf-linear {
+	animation-timing-function: linear;
+}
+.tf-ease-in {
+	animation-timing-function: ease-in;
+}
+.tf-ease-out {
+	animation-timing-function: ease-out;
+}
+.tf-ease-in-out {
+	animation-timing-function: ease-in-out;
+}
+.dur-mid {
+	animation: pulse 1.2s ease infinite;
+}
+
+/* Keyframes */
+@keyframes fadeIn {
+	from {
+		opacity: 0;
+		background: var(--teal);
+	}
+	to {
+		opacity: 1;
+		background: var(--accent);
+	}
+}
+
+@keyframes slideRight {
+	from {
+		transform: translateX(-40px);
+		opacity: 0;
+	}
+	to {
+		transform: translateX(0);
+		opacity: 1;
+	}
+}
+
+@keyframes pulse {
+	0% {
+		transform: scale(1);
+	}
+	50% {
+		transform: scale(1.3);
+	}
+	100% {
+		transform: scale(1);
+	}
+}
+
+@keyframes spin {
+	from {
+		transform: rotate(0deg);
+	}
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@keyframes bounce {
+	0% {
+		transform: scale(1);
+	}
+	50% {
+		transform: scale(1.2);
+	}
+	100% {
+		transform: scale(1);
+	}
+}
+
+@keyframes slideAcross {
+	from {
+		left: 0;
+	}
+	to {
+		left: calc(100% - var(--timing-ball-width));
+	}
+}
+
+/* classes d'animation */
+
+.name-fade {
+	animation-name: fadeIn;
+	animation-duration: 2s;
+	animation-iteration-count: infinite;
+	animation-direction: alternate;
+}
+
+.name-slide {
+	animation-name: slideRight;
+	animation-duration: 1.5s;
+	animation-iteration-count: infinite;
+	animation-direction: alternate;
+}
+
+.name-spin {
+	animation-name: spin;
+	animation-duration: 2s;
+	animation-iteration-count: infinite;
+	animation-timing-function: linear;
+}
